@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparte tus fotos · Natalia &amp; Benjamín</title>
+<meta name="description" content="Sube tus fotos de la boda de Natalia y Benjamín.">
+<meta property="og:title" content="Comparte tus fotos · Natalia &amp; Benjamín">
+<meta property="og:description" content="Ayúdanos a guardar cada momento de nuestra boda.">
+<meta property="og:image" content="https://boda-natalia-benjamin.vercel.app/og.jpg">
+<meta name="theme-color" content="#e9dcc0">
+<link rel="icon" href="/img/anillos.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* Una tarjeta como las de la invitación: título, nombre opcional, botón grande para elegir fotos y la lista de fotos con su estado. */
+:root{
+  --papel:#e9dcc0;
+  --tarjeta:#fbf4e4;
+  --salvia:#5d6a50;
+  --oro:#a8812f;
+  --oro-claro:#d9bf7c;
+  --cafe:#5e4220;
+  --tinta:#3f3326;
+  --error:#a2412f;
+  --script:"Pinyon Script","Great Vibes",cursive;
+  --texto:"Cormorant Garamond","Cormorant",Georgia,serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--papel)}
+body{margin:0;background:var(--papel) url("/img/fondo.webp") center/520px repeat;background-blend-mode:multiply;color:var(--tinta);font-family:var(--texto);font-size:19px;line-height:1.5;padding-inline:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px));min-height:100vh}
+img{max-width:100%}
+[hidden]{display:none!important}
+main{max-width:520px;margin:0 auto}
+.pag{position:relative;background:var(--tarjeta) url("/img/fondo.webp") center/cover;background-blend-mode:multiply;padding:70px 26px 64px;text-align:center;box-shadow:0 1px 2px rgba(94,66,32,.08),0 12px 32px -18px rgba(94,66,32,.35);overflow:hidden;isolation:isolate}
+.pag::before{content:"";position:absolute;inset:14px;border:2px solid var(--oro-claro);pointer-events:none;z-index:-1}
+.flor{position:absolute;width:40%;max-width:210px;pointer-events:none;z-index:-1}
+.flor.tl{top:-22px;left:-34px;transform:rotate(180deg) scaleX(-1)}
+.flor.br{bottom:-22px;right:-34px}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,12vw,3.5rem);line-height:1.05;color:var(--salvia);margin:0;text-wrap:balance}
+.pareja{font-family:var(--script);font-size:1.7rem;color:var(--oro);margin:6px 0 0}
+.intro{font-style:italic;color:var(--cafe);margin:16px auto 0;max-width:30ch;font-size:1.1rem}
+.campo{margin:26px auto 0;max-width:320px;text-align:left}
+.campo label{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin-bottom:6px}
+.campo input{width:100%;font:inherit;font-size:1.1rem;padding:10px 14px;border:1.5px solid var(--oro-claro);border-radius:10px;background:#fffdf7;color:var(--tinta)}
+.campo input:focus{outline:2px solid var(--oro);outline-offset:1px}
+.elegir{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:16px 30px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:1.2rem;letter-spacing:.03em;color:#fff8e6;
+  background:linear-gradient(180deg,#c9a24a,#a8812f);box-shadow:0 8px 18px -8px rgba(94,66,32,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.elegir:hover{filter:brightness(1.05)}
+.elegir:focus-visible{outline:3px solid var(--salvia);outline-offset:3px}
+.elegir svg{width:24px;height:24px}
+.elegir[disabled]{opacity:.55;cursor:default}
+.nota{font-size:.95rem;font-style:italic;color:var(--cafe);opacity:.8;margin-top:10px}
+.aviso{margin-top:22px;padding:12px 16px;border:1px dashed var(--oro);border-radius:10px;font-style:italic;color:var(--cafe)}
+.resumen{margin-top:22px;font-size:1.1rem;color:var(--cafe);font-variant-numeric:tabular-nums}
+.barra{height:6px;border-radius:99px;background:rgba(168,129,47,.18);overflow:hidden;margin:8px auto 0;max-width:320px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro-claro),var(--oro));transition:width .3s}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:18px}
+.foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#efe4cc;border:1px solid var(--oro-claro)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .est{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;font-weight:600;color:#fff;background:rgba(63,51,38,.45);transition:background .3s}
+.foto.ok .est{background:rgba(93,106,80,.0)}
+.foto.ok .est span{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:var(--salvia);display:grid;place-items:center;font-size:.9rem}
+.foto.error .est{background:rgba(162,65,47,.72);cursor:pointer}
+.giro{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:giro 1s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.gracias{margin-top:24px}
+.gracias p{margin:0}
+.gracias .script{font-family:var(--script);font-size:2.4rem;color:var(--salvia);line-height:1.1}
+.otra{margin-top:14px;background:none;border:1.5px solid var(--oro);color:var(--cafe);border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+.otra:focus-visible{outline:3px solid var(--salvia);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.giro{animation-duration:3s}}
+</style>
+</head>
+<body>
+<main>
+  <section class="pag">
+    <img class="flor tl" src="/img/flores.webp" alt="">
+    <img class="flor br" src="/img/flores.webp" alt="">
+
+    <h1>Comparte tus fotos</h1>
+    <p class="pareja">Natalia &amp; Benjamín</p>
+    <p class="intro">Ayúdanos a guardar cada momento de nuestra boda. Sube las fotos que tomaste y llegarán directo a nuestro álbum.</p>
+
+    <div class="campo">
+      <label for="nombre">Tu nombre (opcional)</label>
+      <input id="nombre" type="text" autocomplete="name" maxlength="40" placeholder="Ej: Tía Carmen">
+    </div>
+
+    <input id="archivos" type="file" accept="image/*" multiple hidden>
+    <button class="elegir" id="elegir" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      Elegir fotos
+    </button>
+    <p class="nota">Puedes elegir varias a la vez. Mantén esta página abierta mientras se suben.</p>
+
+    <p class="aviso" id="pronto" hidden>Muy pronto podrás subir tus fotos aquí.</p>
+
+    <div id="progreso" hidden>
+      <p class="resumen" id="resumen" aria-live="polite"></p>
+      <div class="barra"><i id="barra"></i></div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+
+    <div class="gracias" id="gracias" hidden>
+      <p class="script">¡Gracias!</p>
+      <p id="gracias-txt"></p>
+      <button class="otra" id="otra" type="button">Subir más fotos</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // Dirección de la aplicación web de Google Apps Script (Implementar → Aplicación web → URL)
+  var URL_SUBIDA="PEGAR_URL_DE_APPS_SCRIPT";
+  var CLAVE="nb-30-01-2027";
+  var LIMITE=8*1024*1024;   // sobre 8 MB se reduce la foto antes de subirla
+  var PARALELAS=2;
+
+  var $=function(id){return document.getElementById(id)};
+  var input=$("archivos"),btn=$("elegir"),nombre=$("nombre"),grilla=$("grilla");
+  var configurada=/^https:\/\/script\.google\.com\//.test(URL_SUBIDA);
+  if(!configurada){btn.disabled=true;$("pronto").hidden=false}
+
+  try{nombre.value=localStorage.getItem("boda-nombre")||""}catch(e){}
+  nombre.addEventListener("input",function(){try{localStorage.setItem("boda-nombre",nombre.value)}catch(e){}});
+
+  btn.addEventListener("click",function(){if(configurada)input.click()});
+  $("otra").addEventListener("click",function(){$("gracias").hidden=true;input.click()});
+
+  var cola=[],activas=0,total=0,listas=0,fallidas=0;
+
+  input.addEventListener("change",function(){
+    var fs=[].slice.call(input.files||[]).filter(function(f){return /^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name)});
+    input.value="";
+    if(!fs.length)return;
+    $("gracias").hidden=true;$("progreso").hidden=false;
+    fs.forEach(function(f){
+      var item={f:f,el:tarjeta(f)};
+      cola.push(item);total++;
+    });
+    actualizar();bombear();
+  });
+
+  function tarjeta(f){
+    var d=document.createElement("div");d.className="foto";
+    var img=document.createElement("img");img.alt="";
+    try{img.src=URL.createObjectURL(f)}catch(e){}
+    img.onerror=function(){img.remove()};
+    var e=document.createElement("div");e.className="est";e.innerHTML='<div class="giro"></div>';
+    d.append(img,e);grilla.prepend(d);return d;
+  }
+
+  function bombear(){
+    while(activas<PARALELAS&&cola.length){
+      var it=cola.shift();activas++;
+      subir(it).then(function(it){activas--;listas++;marcar(it,"ok");fin()},function(it){activas--;fallidas++;marcar(it,"error");fin()});
+    }
+  }
+  function fin(){actualizar();bombear();if(!activas&&!cola.length)terminado()}
+
+  function marcar(it,estado){
+    it.el.className="foto "+estado;
+    var e=it.el.querySelector(".est");
+    if(estado==="ok"){e.innerHTML='<span aria-label="Subida">✓</span>'}
+    else{
+      e.textContent="Reintentar";e.setAttribute("role","button");e.tabIndex=0;
+      var re=function(){fallidas--;e.innerHTML='<div class="giro"></div>';e.removeAttribute("role");it.el.className="foto";cola.push(it);actualizar();bombear()};
+      e.onclick=re;e.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();re()}};
+    }
+  }
+
+  function actualizar(){
+    var hechas=listas+fallidas;
+    $("resumen").textContent=listas+" de "+total+" fotos subidas"+(fallidas?" · "+fallidas+" con error (toca para reintentar)":"");
+    $("barra").style.width=(total?Math.round(hechas/total*100):0)+"%";
+  }
+
+  function terminado(){
+    if(fallidas)return;
+    $("gracias-txt").textContent=listas===1?"Tu foto ya está en nuestro álbum.":"Tus "+listas+" fotos ya están en nuestro álbum.";
+    $("gracias").hidden=false;
+  }
+
+  // ---- Subida ----
+  function subir(it){
+    return preparar(it.f).then(function(p){
+      return fetch(URL_SUBIDA,{method:"POST",body:JSON.stringify({clave:CLAVE,nombre:nombre.value.trim(),archivo:p.nombre,tipo:p.tipo,datos:p.datos})})
+        .then(function(r){return r.json()})
+        .then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||"error");return it});
+    }).catch(function(){throw it});
+  }
+
+  function preparar(f){
+    var tipo=f.type||"image/heic";
+    if(f.size<=LIMITE)return aBase64(f).then(function(b){return{nombre:f.name||"foto.jpg",tipo:tipo,datos:b}});
+    return reducir(f).then(function(blob){
+      return aBase64(blob).then(function(b){return{nombre:(f.name||"foto").replace(/\.\w+$/,"")+".jpg",tipo:"image/jpeg",datos:b}});
+    },function(){return aBase64(f).then(function(b){return{nombre:f.name||"foto",tipo:tipo,datos:b}})});
+  }
+
+  function reducir(f){
+    if(!window.createImageBitmap)return Promise.reject();
+    return createImageBitmap(f).then(function(bmp){
+      var max=3200,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+      var c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+      c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+      return new Promise(function(ok,no){c.toBlob(function(b){b?ok(b):no()},"image/jpeg",.9)});
+    });
+  }
+
+  function aBase64(blob){
+    return new Promise(function(ok,no){
+      var r=new FileReader();
+      r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(",")+1))};
+      r.onerror=no;r.readAsDataURL(blob);
+    });
+  }
+
+  window.addEventListener("beforeunload",function(e){if(activas||cola.length){e.preventDefault();e.returnValue=""}});
+})();
+</script>
+</body>
+</html>
